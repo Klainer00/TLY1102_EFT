@@ -170,5 +170,5 @@ Las demás tablas que escribe el notebook (`experimentos.csv`, `resultados_test.
    ```bash
    pip install tensorflow numpy pandas matplotlib seaborn scikit-learn scikit-image lime ipython
    ```
-3. Ejecutar [`notebooks/TLY1102_EFT.ipynb`](notebooks/TLY1102_EFT.ipynb) de arriba hacia abajo, en Jupyter desde la raíz del proyecto o en Google Colab con GPU. En Colab, si no encuentra los CSV, el cuaderno pide subirlos y los guarda en `data/raw/`.
+3. Ejecutar [`notebooks/TLY1102_EFT.ipynb`](main/TLY1102_EFT.ipynb) de arriba hacia abajo, en Jupyter desde la raíz del proyecto o en Google Colab con GPU. En Colab, si no encuentra los CSV, el cuaderno pide subirlos y los guarda en `data/raw/`.
 4. **Reutilización de resultados:** con `EJECUTAR_BUSQUEDA = True` (valor por defecto), cada corrida se entrena o se reutiliza desde `outputs/eft_v1/` y `models/eft_v1/` **solo si su firma coincide** (datos, partición, código de entrenamiento y versiones de TensorFlow/Keras/NumPy/scikit-learn, sistema y dispositivos). Si la firma no coincide —por ejemplo, en un entorno distinto al de Colab— las corridas se vuelven a entrenar y los números pueden variar levemente. Con `EJECUTAR_BUSQUEDA = False` el notebook exige corridas compatibles ya guardadas.
