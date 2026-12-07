@@ -143,21 +143,29 @@ ET_TAML/
 │       └── sign_mnist_test.csv
 ├── notebooks/
 │   └── TLY1102_EFT.ipynb                                    # Notebook principal con salidas guardadas
-├── models/
-│   └── eft_v1/                                              # 34 checkpoints Keras nombrados por su SHA-256
-├── outputs/
+├── models/                                                  # ⚠️ NO incluida en GitHub (se crea al ejecutar)
+│   └── eft_v1/                                              # Checkpoints Keras nombrados por su SHA-256
+├── outputs/                                                 # ⚠️ NO incluida en GitHub (se crea al ejecutar)
 │   └── eft_v1/
 │       ├── entorno.json                                     # Versiones y firma del protocolo
 │       ├── particion.npz                                    # Índices de la partición agrupada
 │       ├── sensibilidad_umbral_<firma>.csv                  # Barrido de UMBRAL_GRUPOS
-│       └── historiales/                                     # 34 historiales de entrenamiento (JSON)
+│       └── historiales/                                     # Historiales de entrenamiento (JSON)
 ├── images/                                                  # Imágenes de referencia del alfabeto ASL
 │   ├── american_sign_language.PNG
 │   ├── amer_sign2.png
 │   └── amer_sign3.png
-├── EFT_TLY1102_Instrucciones y Pauta_Presentación_Estudiante.pdf
+├── Presentacion_TLY1102_EFT 
 └── README.md                                                # Informe técnico (este documento)
 ```
+
+> [!WARNING]
+> **Las carpetas `models/` y `outputs/` no se suben al repositorio.**
+> Con sus archivos (34 checkpoints `.keras`, unos 80 MB en total, más los resultados) el repositorio excede el límite de peso de GitHub. Además, Git no guarda carpetas vacías, así que tampoco pueden subirse sin contenido.
+>
+> **No hace falta crearlas a mano:** al ejecutar el notebook, la celda de configuración crea automáticamente `models/eft_v1/`, `outputs/eft_v1/` y `outputs/eft_v1/historiales/`, y guarda ahí los checkpoints, tablas e historiales. Como no hay corridas guardadas, la primera ejecución **vuelve a entrenar todos los modelos**. Tarda más que reutilizar resultados, y las cifras pueden variar levemente respecto de las que muestra este README.
+>
+> Los valores reportados en este documento provienen de las **salidas guardadas dentro del notebook** (ejecución en Colab), que sí se incluyen en el repositorio.
 
 Las demás tablas que escribe el notebook (`experimentos.csv`, `resultados_test.csv`, `bootstrap_test.csv`, `robustez.csv`, `por_clase.csv`, `comparacion_final.csv`, figuras de Grad-CAM/LIME, etc.) se generan en `outputs/eft_v1/` al ejecutarlo; los valores reportados en este README provienen de las salidas guardadas dentro del propio notebook (ejecución en Colab).
 
@@ -171,4 +179,4 @@ Las demás tablas que escribe el notebook (`experimentos.csv`, `resultados_test.
    pip install tensorflow numpy pandas matplotlib seaborn scikit-learn scikit-image lime ipython
    ```
 3. Ejecutar [`notebooks/TLY1102_EFT.ipynb`](notebooks/TLY1102_EFT.ipynb) de arriba hacia abajo, en Jupyter desde la raíz del proyecto o en Google Colab con GPU. En Colab, si no encuentra los CSV, el cuaderno pide subirlos y los guarda en `data/raw/`.
-4. **Reutilización de resultados:** con `EJECUTAR_BUSQUEDA = True` (valor por defecto), cada corrida se entrena o se reutiliza desde `outputs/eft_v1/` y `models/eft_v1/` **solo si su firma coincide** (datos, partición, código de entrenamiento y versiones de TensorFlow/Keras/NumPy/scikit-learn, sistema y dispositivos). Si la firma no coincide —por ejemplo, en un entorno distinto al de Colab— las corridas se vuelven a entrenar y los números pueden variar levemente. Con `EJECUTAR_BUSQUEDA = False` el notebook exige corridas compatibles ya guardadas.
+4. **Reutilización de resultados:** al clonar desde GitHub no vienen `models/` ni `outputs/` (ver el aviso de la §9), así que la primera ejecución entrena todo desde cero; mantener `EJECUTAR_BUSQUEDA = True`. En ejecuciones posteriores, con `EJECUTAR_BUSQUEDA = True` (valor por defecto), cada corrida se entrena o se reutiliza desde `outputs/eft_v1/` y `models/eft_v1/` **solo si su firma coincide** (datos, partición, código de entrenamiento y versiones de TensorFlow/Keras/NumPy/scikit-learn, sistema y dispositivos). Si la firma no coincide —por ejemplo, en un entorno distinto al de Colab— las corridas se vuelven a entrenar y los números pueden variar levemente. Con `EJECUTAR_BUSQUEDA = False` el notebook exige corridas compatibles ya guardadas.
