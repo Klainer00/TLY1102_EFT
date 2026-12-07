@@ -4,7 +4,7 @@
 **Asignatura:** Técnicas Avanzadas de Machine Learning I (`TLY1102`)  
 **Integrantes:** Jeremy Concha · Bryan Jara · Eduardo Paredes  
 **Docente:** Jazna Meza  
-**Notebook Principal:** [`TLY1102_EFT.ipynb`](TLY1102_EFT.ipynb)  
+**Notebook Principal:** [`notebooks/TLY1102_EFT.ipynb`](notebooks/TLY1102_EFT.ipynb)  
 **Variante del Equipo:** 10 letras estáticas del alfabeto dactilológico ASL (`A, B, C, D, E, I, L, M, N, O`) · Semillas `(50, 7, 54)` · Partición agrupada `grupos_por_clase_u2.25` (semilla `42`)
 
 ---
@@ -170,5 +170,5 @@ Las demás tablas que escribe el notebook (`experimentos.csv`, `resultados_test.
    ```bash
    pip install tensorflow numpy pandas matplotlib seaborn scikit-learn scikit-image lime ipython
    ```
-3. Ejecutar [`TLY1102_EFT.ipynb`](TLY1102_EFT.ipynb) de arriba hacia abajo, en Jupyter desde la raíz del proyecto o en Google Colab con GPU. En Colab, si no encuentra los CSV, el cuaderno pide subirlos y los guarda en `data/raw/`.
+3. Ejecutar [`notebooks/TLY1102_EFT.ipynb`](notebooks/TLY1102_EFT.ipynb) de arriba hacia abajo, en Jupyter desde la raíz del proyecto o en Google Colab con GPU. En Colab, si no encuentra los CSV, el cuaderno pide subirlos y los guarda en `data/raw/`.
 4. **Reutilización de resultados:** con `EJECUTAR_BUSQUEDA = True` (valor por defecto), cada corrida se entrena o se reutiliza desde `outputs/eft_v1/` y `models/eft_v1/` **solo si su firma coincide** (datos, partición, código de entrenamiento y versiones de TensorFlow/Keras/NumPy/scikit-learn, sistema y dispositivos). Si la firma no coincide —por ejemplo, en un entorno distinto al de Colab— las corridas se vuelven a entrenar y los números pueden variar levemente. Con `EJECUTAR_BUSQUEDA = False` el notebook exige corridas compatibles ya guardadas.
